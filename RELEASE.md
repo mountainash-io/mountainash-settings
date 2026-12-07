@@ -76,7 +76,7 @@ After owner authorization, tag the reviewed commit on `main` with
 `v` + the exact `__version__` (PEP 440, canonical, e.g. `v0.1.0`):
 
 ```
-git tag -a vX.Y.Z <main-sha> -m vX.Y.Z && git push origin vX.Y.Z
+../mountainash-central/05.devops/releases/shared/release.sh mountainash-settings   # checks, tags v<__version__> on main, follows the run, confirms PyPI
 ```
 
 The build job rejects tags that differ from `v<__version__>`, are non-canonical,
