@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Changed: PyPI publication now runs on a push of the tag `v<__version__>` on a commit on `main`; manual dispatch and pull requests are no-upload rehearsals, and the `publish` input is removed.
 - Build configuration access errors from safe location parts and controlled native
   details. Preserve missing-file categories while removing unsafe native
   filenames, attributes, notes and exception chains.

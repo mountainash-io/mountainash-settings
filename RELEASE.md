@@ -45,15 +45,15 @@ steps; the PyPI workflow does not perform them.
 ## Build and publication workflow
 
 [Build, Verify, and Publish Package](.github/workflows/build-and-release-package.yml)
-runs on PRs targeting `main` or `develop`, and on manual dispatch. Manual
-`publish` defaults to `false`.
+runs on PRs targeting `main` or `develop`, on manual dispatch (a no-upload
+rehearsal), and on pushes of `v*` tags, the only path that publishes.
 
 Its build job creates one wheel and one sdist, checks metadata, records hashes,
 and verifies fresh external Python 3.12 installs of the wheel and an independently
 sdist-rebuilt wheel using public dependencies. This is an installation check;
 the separate qualification workflow runs the full cross-platform suite.
 
-A publication dispatch builds a new same-run artifact pair; it does not download
+A tag-triggered publication run builds a new same-run artifact pair; it does not download
 the qualification run's distributions. Before approving publication, reconcile
 that pair's hashes with the qualified release unit and central rehearsal evidence.
 Different bytes require resolution under the central exact-artifact gate.
@@ -63,7 +63,7 @@ The workflow itself does not enforce this cross-run comparison.
 
 - Establish PyPI ownership or a pending publisher for `mountainash-settings`.
 - Configure the GitHub `pypi` environment with required human reviewers and
-  exactly one custom deployment policy allowing the `main` branch.
+  exactly one deployment policy, a `v*` tag policy (no branch policies).
 - Configure PyPI Trusted Publishing for the exact repository, workflow
   `build-and-release-package.yml` and environment `pypi`.
 
@@ -72,8 +72,16 @@ missing or cannot be verified. See [PyPI Trusted Publishing setup](https://docs.
 
 ### Publish and confirm
 
-After owner authorization, dispatch on `main` with `publish=true`. Review the
-source/version, exact hashes and qualification evidence before approving `pypi`.
+After owner authorization, tag the reviewed commit on `main` with
+`v` + the exact `__version__` (PEP 440, canonical, e.g. `v0.1.0`):
+
+```
+../mountainash-central/05.devops/releases/shared/release.sh mountainash-settings   # checks, tags v<__version__> on main, follows the run, confirms PyPI
+```
+
+The build job rejects tags that differ from `v<__version__>`, are non-canonical,
+or are not on `main`. Review the source/version, exact hashes and qualification
+evidence, then approve the `pypi` deployment.
 
 The publish job downloads its build job's exact artifact IDs, verifies hashes and
 uploads through OIDC. It does not rebuild or use `skip-existing`. It then compares

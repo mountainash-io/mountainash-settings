@@ -129,7 +129,7 @@ pass does not replace the installed three-platform qualification.
 | [Production typing](.github/workflows/python-run-mypy.yml) | All PRs and pushes to `develop`; four mypy passes |
 | [Local Store Candidate](.github/workflows/native-store-candidate.yml) | PRs targeting `develop`, or manual dispatch; installed native-store checks on Linux/macOS/Windows, Python 3.12 |
 | [Release Candidate Qualification](.github/workflows/release-candidate-qualification.yml) | Manual dispatch; full installed suite and two-process lifecycle on all three OSes, Python 3.12/3.13, wheel and sdist-rebuilt wheel |
-| [Build, Verify, and Publish](.github/workflows/build-and-release-package.yml) | PRs targeting `main`/`develop`, or manual dispatch; package build/install verification, separately gated publication |
+| [Build, Verify, and Publish](.github/workflows/build-and-release-package.yml) | PRs targeting `main`/`develop`, or manual dispatch (no-upload rehearsal); package build/install verification; publishes only on `v<version>` tag pushes |
 
 Codecov coverage and test-result uploads authenticate with GitHub OIDC using
 job-scoped `id-token: write`. Upload failures fail the job. Push runs keep the
