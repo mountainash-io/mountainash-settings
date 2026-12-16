@@ -40,8 +40,11 @@ adds retrieval, derivation, storage and profile conventions:
 
 Requires **Python 3.12+** and **Pydantic 2.10+**.
 
-This README describes the **unpublished 0.1.0 candidate**. To try this API,
-install the development checkout:
+```bash
+python -m pip install mountainash-settings
+```
+
+To work on the package itself, install a development checkout:
 
 ```bash
 git clone --branch develop https://github.com/mountainash-io/mountainash-settings.git
